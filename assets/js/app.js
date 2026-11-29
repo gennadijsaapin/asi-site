@@ -263,10 +263,19 @@
     } catch (e) { return ''; }
   }
 
+  /* ── base36 фиксированной ширины: нужен для сессии, экрана, пояса ── */
+  function b36(n, w) {
+    n = Math.max(0, Math.floor(n || 0));
+    var s = n.toString(36);
+    while (s.length < w) s = '0' + s;
+    return s.slice(-w);
+  }
+
   function botLink() {
     var phone = (($('#reqPhone') && $('#reqPhone').value) || '').replace(/\D/g, '');
     // без телефона ссылку не строим: заявка без номера бесполезна
     if (phone.length < 9) return BOT;
+    phone = phone.slice(0, 12);
 
     var name = ($('#reqName') && $('#reqName').value || '').trim();
 
@@ -287,13 +296,73 @@
     var bi = BROWSERS.indexOf(dev.browser); if (bi < 0) bi = 0;
     var oi = OSES.indexOf(dev.os); if (oi < 0) oi = 0;
 
-    var p = 'S1' + phone.slice(0, 15).padEnd(15, '0') +
-            phone.slice(0, 15).length.toString(16).padStart(2, '0') +
-            (mask & 0xFFFF).toString(16).toUpperCase().padStart(4, '0') +
-            (ck === 'all' ? '1' : '0') + bi.toString(16).toUpperCase() + oi.toString(16).toUpperCase() +
+    /* Флаг: cookies + браузер + система + мобильное.
+       Складываем в один байт, чтобы влезть в лимит Telegram — 64 знака. */
+    var flags = (ck === 'all' ? 1 : 0) | (bi << 1) | (oi << 4) |
+                ((dev.mobile === 'да' ? 1 : 0) << 7);
+
+    /* Ниже — только то, что имеет смысл, когда посетитель разрешил
+       необязательные cookies. Если разрешил лишь необходимые, поля пустые:
+       собирать было нечего, и это правильное поведение. */
+    var sess = '';
+    var visits = 0;
+    var screen = '';
+    var lang = '';
+    var tzMin = 0;
+    var refIdx = 0;
+
+    if (ck === 'all') {
+      try {
+        sess = (localStorage.getItem('asi_sid') || '').toLowerCase()
+                 .replace(/[^0-9a-z]/g, '').slice(-4);
+      } catch (e) {}
+      try {
+        var log = JSON.parse(localStorage.getItem('asi_visit_log') || '[]');
+        visits = Math.min(Array.isArray(log) ? log.length : 0, 255);
+      } catch (e) {}
+      screen = dev.screen || '';
+      lang = (dev.lang || '').slice(0, 2).toLowerCase();
+      try {
+        // смещение от UTC в минутах на сегодняшнюю дату
+        tzMin = -new Date().getTimezoneOffset();
+      } catch (e) {}
+      refIdx = refIndex(dev.referrer);
+    }
+
+    var LANGS = ['ru', 'be', 'en', 'uk', 'pl', 'de', 'fr', 'es', 'it', 'tr',
+                 'zh', 'ar', 'kk', 'uz'];
+    var li = LANGS.indexOf(lang); if (li < 0) li = 14;   // 14 = «другой»
+
+    var sw = 0, sh = 0;
+    var m = /(\d+)\s*[x×]\s*(\d+)/.exec(screen || '');
+    if (m) { sw = Math.floor(+m[1] / 10); sh = Math.floor(+m[2] / 10); }
+
+    var p = 'S2' +
+            phone.padStart(12, '0') +
+            (mask & 0xFF).toString(16).toUpperCase().padStart(2, '0') +
+            flags.toString(16).toUpperCase().padStart(2, '0') +
+            (sess || '0000').padStart(4, '0') +
+            visits.toString(16).toUpperCase().padStart(2, '0') +
+            b36(sw, 2) + b36(sh, 2) +
+            b36(li, 2) +
+            b36(Math.floor(tzMin / 15) + 48, 3) +
+            b36(refIdx, 1) +
             b64u(name);
 
     return BOT + '?start=' + p.slice(0, 64);
+  }
+
+  /* Откуда пришёл посетитель. Порядок должен совпадать с REFS
+     в SHTAB/core/sitelead.py — иначе источник в Реестре «съедет». */
+  function refIndex(referrer) {
+    var r = (referrer || '').toLowerCase();
+    if (!r || r === 'прямой заход') return 0;
+    if (/google|yandex|bing|duckduckgo|search/.test(r)) return 1;
+    if (/t\.me|telegram/.test(r)) return 2;
+    if (/vk\.com/.test(r)) return 3;
+    if (/instagram/.test(r)) return 4;
+    if (/youtube/.test(r)) return 5;
+    return 6;
   }
 
   function setHref(sel, href) {
