@@ -399,6 +399,25 @@
       if (!consent) {
         e.preventDefault();
         openPanel('#reqPhone');
+        return;
+      }
+
+      /* Заявка уходит в Реестр персональных данных сразу, не дожидаясь,
+         пока человек откроет Telegram. Шифрование — в pd-live.js.
+         Сбой этой отправки не мешает обычному пути через бота:
+         ссылка на бота уже стоит в href кнопки. */
+      if (window.ASI_LIVE && window.ASI_LIVE.send) {
+        var chips = t('chips') || [];
+        var names = [];
+        state.picked.forEach(function (id) {
+          for (var i = 0; i < chips.length; i++) {
+            if (chips[i].id === id) { names.push(chips[i].label || id); break; }
+          }
+        });
+        window.ASI_LIVE.send({
+          services: names.join(', '),
+          consent: !!consent
+        });
       }
     });
   }
