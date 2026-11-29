@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════════════════════
+   ASI AI CYBERSECURITY — правовые страницы
+   Политика конфиденциальности, Согласие, Условия услуг.
+   Палитра и шрифты берутся из style.css (переменные --neon, --mono…).
+   ═══════════════════════════════════════════════════════════════ */
+
+.doc-sec { padding: 56px 0 84px; }
+
+.doc-back {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  margin-bottom: 26px;
+}
+.doc-back a { color: var(--dim); }
+.doc-back a:hover { color: var(--neon); }
+
+/* ─── сам документ ─── */
+.doc {
+  font-size: 16px;
+  line-height: 1.72;
+  color: var(--text);
+}
+
+.doc-h1 {
+  font-family: var(--mono);
+  font-size: clamp(22px, 3.4vw, 33px);
+  line-height: 1.24;
+  letter-spacing: .01em;
+  color: var(--text-hi);
+  margin: 0 0 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+}
+
+.doc-h2 {
+  font-family: var(--mono);
+  font-size: clamp(17px, 2.3vw, 21px);
+  line-height: 1.32;
+  color: var(--neon);
+  margin: 42px 0 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--neon);
+}
+
+.doc-h3 {
+  font-family: var(--mono);
+  font-size: 16.5px;
+  color: var(--neon-2);
+  margin: 30px 0 12px;
+}
+
+.doc-p { margin: 0 0 14px; }
+
+/* ─── списки ─── */
+.doc-ul {
+  margin: 0 0 18px;
+  padding-left: 0;
+  list-style: none;
+}
+.doc-ul li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 9px;
+}
+.doc-ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  color: var(--neon);
+  font-size: 14px;
+}
+.doc-ul-2 { margin-left: 24px; }
+
+/* ─── врезка-примечание ─── */
+.doc-note {
+  margin: 18px 0;
+  padding: 15px 18px;
+  background: rgba(0, 212, 255, .055);
+  border-left: 3px solid var(--neon-2);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text);
+  font-size: 15.3px;
+}
+
+/* ─── таблицы ─── */
+.doc-tbl-wrap {
+  overflow-x: auto;
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.doc-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.6px;
+  min-width: 480px;
+}
+.doc-tbl th,
+.doc-tbl td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(0, 255, 157, .12);
+}
+.doc-tbl th {
+  background: rgba(0, 255, 157, .07);
+  color: var(--neon);
+  font-family: var(--mono);
+  font-size: 13.4px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.doc-tbl tr:last-child td { border-bottom: 0; }
+.doc-tbl td:first-child { color: var(--text-hi); }
+
+/* ─── подпись ─── */
+.doc-sig {
+  margin: 22px 0 6px;
+  font-family: var(--mono);
+  font-size: 14.4px;
+  color: var(--dim);
+}
+
+.doc-foot {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-2);
+  font-size: 14px;
+  color: var(--dim-2);
+}
+
+/* ─── панель согласия (модальное окно) ─── */
+.pd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(3, 6, 12, .82);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+.pd-overlay.is-open { opacity: 1; visibility: visible; }
+
+.pd-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 255, 157, .07) inset;
+  padding: 24px 24px 22px;
+  transform: translateY(10px) scale(.985);
+  transition: transform .2s ease;
+}
+.pd-overlay.is-open .pd-box { transform: none; }
+
+.pd-hd {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pd-hd h3 {
+  font-family: var(--mono);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--text-hi);
+  margin: 0;
+  flex: 1;
+}
+.pd-x {
+  flex: none;
+  width: 32px; height: 32px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dim);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pd-x:hover { color: var(--neon); border-color: var(--neon); }
+
+.pd-txt {
+  font-size: 14.6px;
+  line-height: 1.62;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.pd-txt a { color: var(--neon-2); text-decoration: underline; }
+
+.pd-acts { display: flex; flex-direction: column; gap: 9px; }
+.pd-acts .btn { width: 100%; justify-content: center; text-align: center; }
+
+.pd-hint {
+  margin-top: 13px;
+  font-size: 12.8px;
+  color: var(--dim-2);
+  text-align: center;
+}
+
+/* строка «согласие получено» под формой */
+.pd-status {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 13.6px;
+  border: 1px solid transparent;
+}
+.pd-status.is-yes {
+  background: rgba(0, 255, 157, .08);
+  border-color: rgba(0, 255, 157, .35);
+  color: var(--neon);
+}
+.pd-status.is-no {
+  background: rgba(255, 170, 0, .08);
+  border-color: rgba(255, 170, 0, .35);
+  color: var(--warn);
+}
+
+/* поле, к которому нужно согласие */
+.req-field.is-locked input,
+.req-field.is-locked textarea {
+  opacity: .55;
+  cursor: pointer;
+}
+
+@media (max-width: 620px) {
+  .doc { font-size: 15.4px; }
+  .doc-sec { padding: 40px 0 60px; }
+  .pd-box { padding: 20px 18px 18px; }
+}
+
+/* ═══════════════ баннер согласия на cookies ═══════════════ */
+
+.ck-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 950;
+  background: var(--panel-2);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, .55);
+  transform: translateY(102%);
+  transition: transform .28s ease;
+}
+.ck-bar.is-open { transform: none; }
+
+.ck-in {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.ck-txt { flex: 1 1 420px; }
+.ck-ttl {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  color: var(--neon);
+  margin-bottom: 6px;
+  letter-spacing: .04em;
+}
+.ck-txt p { font-size: 13.8px; line-height: 1.55; color: var(--text); margin: 0; }
+
+.ck-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ck-acts .btn { white-space: nowrap; }
+
+.ck-more {
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 2px;
+}
+.ck-more:hover { color: var(--neon-2); }
+
+/* список собранных данных */
+.ck-list {
+  font-size: 13.6px;
+  line-height: 1.72;
+  color: var(--text);
+  max-height: 46vh;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 6px;
+}
+.ck-list b { color: var(--neon); font-family: var(--mono); font-size: 13px; }
+.ck-list i { color: var(--dim-2); }
+
+.btn-danger {
+  border: 1px solid rgba(255, 59, 92, .45);
+  color: var(--danger);
+  background: rgba(255, 59, 92, .07);
+}
+.btn-danger:hover { background: rgba(255, 59, 92, .14); color: #ff6b84; }
+
+@media (max-width: 620px) {
+  .ck-in { padding: 14px 16px; gap: 14px; }
+  .ck-acts { width: 100%; }
+  .ck-acts .btn { flex: 1 1 auto; }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ff9d"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- фон -->
+  <rect width="256" height="256" rx="52" fill="#050810"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="51"
+        fill="none" stroke="#00ff9d" stroke-opacity=".35" stroke-width="3"/>
+
+  <!-- сетка -->
+  <g stroke="#00ff9d" stroke-opacity=".07" stroke-width="1.5">
+    <path d="M0 64h256M0 128h256M0 192h256M64 0v256M128 0v256M192 0v256"/>
+  </g>
+
+  <!-- щит -->
+  <path d="M128 34 L206 62 v74 c0 46-33 76-78 90 C83 212 50 182 50 136 V62z"
+        fill="none" stroke="url(#g)" stroke-width="11"
+        stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- галочка -->
+  <path d="M92 131 l26 26 L168 103"
+        fill="none" stroke="#00ff9d" stroke-width="15"
+        stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>
