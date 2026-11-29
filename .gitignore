@@ -1,0 +1,9 @@
+# профиль Chromium и снимки — рабочий мусор, на сайте не нужен
+_shots/
+logo-lab/_out/
+
+# служебное
+*.bak
+*~
+__pycache__/
+.DS_Store
